@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Pet input Form</title>
+    </head>
+    <body>
+        <h3>Enter new pet details</h3>
+        <form method="POST" action="/submit">
+            <label>Enter pet's name</label><br>
+            <input type="text" name="name"><br>
+            <label>Enter type of pet(i.e cat, dog)</label><br>
+            <input type="text" name="type"><br>
+            <label>Enter pet's food</label><br>
+            <input type="text" name="food"><br>
+            <label>Enter pet's age</label><br>
+            <input type="number" name="age"><br>
+            <label>Enter pet's weight(lbs)</label><br>
+            <input type="number" name="weight"><br>
+            <button type="submit">submit</button>
+        </form>
+        <br>
+        <br>
+        <a href="{{url_for('methodDefault')}}">View pets data</a>
+    </body>
+</html>

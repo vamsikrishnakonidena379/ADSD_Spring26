@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Pets data</title>
+         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"/>
+         
+      <style>
+         table{
+            border-collapse: collapse;
+         }
+         th, td{
+            border: solid black;
+            padding: 10px;
+         }
+             
+     </style>
+     </head>
+    <body>
+        <h3>Pets Data</h3>
+        <ul>
+            <table>
+                <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Food</th>
+                <th>Age</th>
+                <th>Weight(lbs)</th>
+                <th>Update</th>
+                <th>Delete</th>
+                </tr>
+                {% for pet in pets %}
+                <tr>
+                    <td>{{pet[1]}}</td>
+                    <td>{{pet[2]}}</td>
+                    <td>{{pet[3]}}</td>
+                    <td>{{pet[4]}}</td>
+                    <td>{{pet[5]}}</td>
+                    <td><a href="{{url_for('methodUpdatePetLoad',id=pet[0])}}"><span class="material-symbols-outlined">edit</span></a></td>
+                    <td><a href="{{url_for('methodDeletePet',id=pet[0])}}">
+                        <span class="material-symbols-outlined">delete</span></a></td>
+                </tr>
+                {% endfor %}
+                </table>
+                <br>
+                <br>
+
+
+        
+    <a href="{{url_for('methodForm')}}">Add a new pet</a>
+    </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Update pet</title>
+         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"/>
+         
+      <style>
+         table{
+            border-collapse: collapse;
+         }
+         th, td{
+            border: solid black;
+            padding: 5px;
+         }
+
+         button{
+        
+            border-radius: 5px;
+         }
+             
+     </style>
+     </head>
+    <body>
+        <h3>Update pet</h3>
+        <ul>
+            <form method="POST" action="/updatepet">
+                <input type="hidden" name="id" value="{{pet[0]}}">
+            <table>
+                <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Food</th>
+                <th>Age</th>
+                <th>Weight(lbs)</th>
+                </tr>
+                <tr>
+                    <td><input type="text" value="{{pet[1]}}"name="name"></td>
+                    <td><input type="text" value="{{pet[2]}}" name="type"></td>
+                    <td><input type="text" value="{{pet[3]}}" name="food"></td>
+                    <td><input type="number" value="{{pet[4]}}" name="age"></td>
+                    <td><input type="number" value="{{pet[5]}}" name="weight"></td>
+                </tr>
+                </table>
+                <br>
+                <br>
+                <br>
+
+                <div style="text-align: center;">
+                    <button type="submit">Update</button>
+                </div>
+
+                </form>
+         
+    
+    </body>
+</html>
