@@ -37,7 +37,15 @@ def get_create():
 @app.route("/create", methods=["POST"])
 def post_create():
     data = dict(request.form)
-
+    pet_name= (data.get("name") or "").strip()
+    pet_type = (data.get("type") or "").strip()
+    pet_age= (data.get("age") or "").strip()
+    if pet_name == "":
+        return error_page("Error: pet name is required.", 400)
+    if pet_type == "":
+        return error_page("Error: pet type is required.", 400)
+    if pet_age == "":
+        data['age']=0
     owner_id = (data.get("owner_id") or "").strip()
     if owner_id == "":
         return error_page("Error: You must select an owner for the pet.", 400)
